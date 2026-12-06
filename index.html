@@ -54,6 +54,37 @@ html body #detailModal .detail-actions .button.secondary{background:#fffdf8;bord
   html body #detailModal .detail-actions .button{height:46px;min-height:46px;padding:0 10px;font-size:10.5px;letter-spacing:.06em}
 }
 @media (max-width:360px){html body #detailModal .detail-actions{grid-template-columns:1fr}}
+/* Desktop header: glass bar, larger brand, segmented navigation */
+@media (min-width:761px){
+  html body .topbar{--hx:max(16px,calc((100% - 1260px)/2));padding:16px calc(var(--hx) + 22px);gap:20px;min-height:92px}
+  html body .topbar::before{left:var(--hx);right:var(--hx);top:10px;bottom:10px;border:1px solid rgba(44,90,67,.16);border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(251,248,240,.9));box-shadow:0 22px 44px -30px rgba(29,42,35,.5),inset 0 1px 0 #fff;backdrop-filter:blur(16px)}
+  html body .topbar .brand{gap:10px;font-size:29px;letter-spacing:.02em}
+  html body .topbar .brand-mark{width:38px;height:38px;box-shadow:0 6px 14px -6px rgba(196,154,62,.8),inset 0 0 0 2px rgba(255,255,255,.35)}
+  html body .topbar .brand-mark svg{width:19px;height:19px}
+  html body .topbar .topnav{display:flex;align-items:center;gap:4px;padding:5px;border:1px solid rgba(44,90,67,.14);border-radius:999px;background:linear-gradient(180deg,#f3eee1,#ece4d0);box-shadow:inset 0 1px 3px rgba(29,42,35,.08)}
+  html body .topbar .nav-btn{position:relative;z-index:1;height:42px;padding:0 22px;border:0;border-radius:999px;background:transparent;color:#4d5d52;font:600 12px/1 var(--dc-mono,'IBM Plex Mono',monospace);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:color .25s,background .25s}
+  html body .topbar .nav-btn:hover:not(.active){color:#2c5a43;background:rgba(255,255,255,.7)}
+  html body .topbar .nav-btn.active{color:#f8f4ea}
+  html body .topbar .topnav .dc-nav-ind{height:42px;margin-top:-21px;background:linear-gradient(180deg,#336a4f,#2c5a43);box-shadow:0 10px 20px -10px rgba(44,90,67,.8),inset 0 1px 0 rgba(255,255,255,.2)}
+  html body .topbar .top-actions{gap:10px}
+  html body .topbar .language-panel{padding:4px;border:1px solid rgba(44,90,67,.14);border-radius:999px;background:linear-gradient(180deg,#f3eee1,#ece4d0);box-shadow:inset 0 1px 3px rgba(29,42,35,.08)}
+  html body .topbar .language-choice{width:34px;height:34px;font:600 11px/1 var(--dc-mono,'IBM Plex Mono',monospace);letter-spacing:.06em}
+  html body .topbar .icon-btn,html body .topbar .account-button{width:46px;height:46px;border:1px solid rgba(44,90,67,.18);background:#fffdf8;box-shadow:0 8px 18px -12px rgba(29,42,35,.45);transition:translate .25s,box-shadow .25s,border-color .25s}
+  html body .topbar .icon-btn:hover,html body .topbar .account-button:hover{translate:0 -2px;border-color:rgba(196,154,62,.7);box-shadow:0 12px 22px -12px rgba(29,42,35,.55)}
+  html body .topbar .account-button .avatar{width:38px;height:38px}
+}
+@media (min-width:761px) and (max-width:1180px){
+  html body .topbar{gap:12px}
+  html body .topbar .topnav{position:static;transform:none;translate:none;margin:0 auto}
+  html body .topbar .brand{font-size:25px}
+  html body .topbar .brand-mark{width:34px;height:34px}
+  html body .topbar .nav-btn{padding:0 13px;font-size:11px;letter-spacing:.07em}
+  html body .topbar #focusSearch{display:none}
+}
+@media (min-width:761px) and (max-width:880px){
+  html body .topbar .nav-btn{padding:0 9px;font-size:10.5px;letter-spacing:.04em}
+  html body .topbar .brand{font-size:22px}
+}
 /* Location card: description as an editorial note */
 html body #detailModal .detail-text{position:relative;margin:2px 0 18px;padding:40px 20px 18px 24px;border:1px solid rgba(44,90,67,.12);border-radius:22px;background:linear-gradient(180deg,#ffffff,#fbf8f0);box-shadow:0 16px 34px -26px rgba(29,42,35,.45);color:#3f4d43;font:400 14px/1.75 var(--dc-text,'Manrope',sans-serif);letter-spacing:.005em;text-wrap:pretty}
 html body #detailModal .detail-text:before{content:'Об этом месте';position:absolute;top:17px;left:24px;color:#9a7a2f;font:600 10px/1 var(--dc-mono,'IBM Plex Mono',monospace);letter-spacing:.18em;text-transform:uppercase}
