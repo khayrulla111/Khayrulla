@@ -2502,7 +2502,22 @@ document.addEventListener('click',event=>{const button=event.target.closest('[da
 .fz-vf-open i{width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center}
 .fz-vf-open i:after{content:'';width:7px;height:7px;border-radius:50%;background:#ff4b3a;animation:vfx-blink 1.2s steps(1) infinite}
 .fz-vf-open:hover{background:#c49a3e;border-color:#c49a3e;translate:0 -1px}
-@media(max-width:760px){.fz-vf-open{top:auto;bottom:62px}}
+@media(max-width:760px){.fz-vf-open{top:auto;bottom:62px}
+/* Mobile: keep the header pill tidy and the viewfinder button clear of the title */
+@media (max-width:640px){
+  html body .topbar{padding:14px 24px;gap:8px}
+  html body .topbar::before{left:12px;right:12px}
+  html body .topbar .brand,html body .topbar .brand-mark,html body .topbar .top-actions,html body .topbar .top-actions>*,html body .topbar .language-choice{flex-shrink:0}
+  html body .topbar .brand{min-width:max-content;gap:8px;white-space:nowrap}
+  html body .topbar .brand-mark{width:30px;height:30px}
+  html body .topbar .top-actions{gap:6px;margin-left:auto}
+  html body .fz-vf-open{top:34px;bottom:auto;left:14px;padding:7px 11px 7px 8px;font-size:9px;gap:7px}
+  html body .fz-vf-open i{width:16px;height:16px}
+}
+@media (max-width:370px){
+  html body .topbar #focusSearch{display:none}
+  html body .topbar .brand{font-size:21px}
+}}
 </style>
 <script id="viewfinder-js">
 /* Viewfinder: opens a location's gallery as a camera screen. Time of day uses the real sun times of the point. */
