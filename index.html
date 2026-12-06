@@ -54,6 +54,14 @@ html body #detailModal .detail-actions .button.secondary{background:#fffdf8;bord
   html body #detailModal .detail-actions .button{height:46px;min-height:46px;padding:0 10px;font-size:10.5px;letter-spacing:.06em}
 }
 @media (max-width:360px){html body #detailModal .detail-actions{grid-template-columns:1fr}}
+/* Location card: description as an editorial note */
+html body #detailModal .detail-text{position:relative;margin:2px 0 18px;padding:40px 20px 18px 24px;border:1px solid rgba(44,90,67,.12);border-radius:22px;background:linear-gradient(180deg,#ffffff,#fbf8f0);box-shadow:0 16px 34px -26px rgba(29,42,35,.45);color:#3f4d43;font:400 14px/1.75 var(--dc-text,'Manrope',sans-serif);letter-spacing:.005em;text-wrap:pretty}
+html body #detailModal .detail-text:before{content:'Об этом месте';position:absolute;top:17px;left:24px;color:#9a7a2f;font:600 10px/1 var(--dc-mono,'IBM Plex Mono',monospace);letter-spacing:.18em;text-transform:uppercase}
+html[lang=en] body #detailModal .detail-text:before{content:'About this place'}
+html[lang=uz] body #detailModal .detail-text:before{content:'Joy haqida'}
+html body #detailModal .detail-text:after{content:'';position:absolute;left:0;top:22px;bottom:22px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,#e8c879,#c49a3e 60%,rgba(196,154,62,.2))}
+html body #detailModal .detail-text::first-letter{float:left;margin:6px 8px 0 0;color:#2c5a43;font:600 44px/.82 var(--dc-caps,'Oswald',sans-serif)}
+@media (max-width:760px){html body #detailModal .detail-text{padding:38px 16px 16px 20px;font-size:13.5px;line-height:1.7}html body #detailModal .detail-text:before{left:20px}}
 @media (min-width:761px){html body #detailModal .detail-columns{grid-template-columns:minmax(0,1fr) 270px;gap:28px}}
 /* Slimmer bottom bar on phones so it covers less of the page */
 html body .mobile-bar{height:58px;padding-top:2px}
