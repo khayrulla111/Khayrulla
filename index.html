@@ -86,7 +86,10 @@ html body #detailModal .detail-actions .button.secondary{background:#fffdf8;bord
   html body .topbar .brand{font-size:22px}
 }
 /* Footer wordmark: show the whole word, no cropping at the bottom */
-html body footer.footer:after{margin:6px 0 0;padding:0 0 .16em;font-size:clamp(64px,12vw,196px);line-height:1.2}
+html body footer.footer{container-type:inline-size}
+html body footer.footer .dc-sticker.round{left:auto;top:auto;right:calc(4cqw + 150px);bottom:calc(min(21cqw,280px) * .8);z-index:2}
+@media (max-width:760px){html body footer.footer .dc-sticker.round{display:none}html body footer.footer{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}}
+html body footer.footer:after{margin:14px 0 -.115em;padding:0;font-size:min(19vw,260px);font-size:min(21cqw,280px);line-height:1;transform:none;rotate:none;white-space:nowrap;text-align:center}
 /* Location card: description as an editorial note */
 html body #detailModal .detail-text{position:relative;margin:2px 0 18px;padding:40px 20px 18px 24px;border:1px solid rgba(44,90,67,.12);border-radius:22px;background:linear-gradient(180deg,#ffffff,#fbf8f0);box-shadow:0 16px 34px -26px rgba(29,42,35,.45);color:#3f4d43;font:400 14px/1.75 var(--dc-text,'Manrope',sans-serif);letter-spacing:.005em;text-wrap:pretty}
 html body #detailModal .detail-text:before{content:'Об этом месте';position:absolute;top:17px;left:24px;color:#9a7a2f;font:600 10px/1 var(--dc-mono,'IBM Plex Mono',monospace);letter-spacing:.18em;text-transform:uppercase}
