@@ -56,8 +56,8 @@ html body #detailModal .detail-actions .button.secondary{background:#fffdf8;bord
 @media (max-width:360px){html body #detailModal .detail-actions{grid-template-columns:1fr}}
 /* Desktop header: glass bar, larger brand, segmented navigation */
 @media (min-width:761px){
-  html body .topbar{--hx:max(16px,calc((100% - 1260px)/2));padding:16px calc(var(--hx) + 22px);gap:20px;min-height:92px}
-  html body .topbar::before{left:var(--hx);right:var(--hx);top:10px;bottom:10px;border:1px solid rgba(44,90,67,.16);border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(251,248,240,.9));box-shadow:0 22px 44px -30px rgba(29,42,35,.5),inset 0 1px 0 #fff;backdrop-filter:blur(16px)}
+  html body .topbar{--hx:16px;padding:16px 46px;gap:20px;min-height:92px}
+  html body header.topbar::before,html body header.topbar.dc-scrolled::before{left:var(--hx);right:var(--hx);top:10px;bottom:10px;border:1px solid rgba(44,90,67,.16);border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(251,248,240,.9));box-shadow:0 22px 44px -30px rgba(29,42,35,.5),inset 0 1px 0 #fff;backdrop-filter:blur(16px)}
   html body .topbar .brand{gap:10px;font-size:29px;letter-spacing:.02em}
   html body .topbar .brand-mark{width:38px;height:38px;box-shadow:0 6px 14px -6px rgba(196,154,62,.8),inset 0 0 0 2px rgba(255,255,255,.35)}
   html body .topbar .brand-mark svg{width:19px;height:19px}
@@ -85,6 +85,8 @@ html body #detailModal .detail-actions .button.secondary{background:#fffdf8;bord
   html body .topbar .nav-btn{padding:0 9px;font-size:10.5px;letter-spacing:.04em}
   html body .topbar .brand{font-size:22px}
 }
+/* Footer wordmark: show the whole word, no cropping at the bottom */
+html body footer.footer:after{margin:6px 0 0;padding:0 0 .16em;font-size:clamp(64px,12vw,196px);line-height:1.2}
 /* Location card: description as an editorial note */
 html body #detailModal .detail-text{position:relative;margin:2px 0 18px;padding:40px 20px 18px 24px;border:1px solid rgba(44,90,67,.12);border-radius:22px;background:linear-gradient(180deg,#ffffff,#fbf8f0);box-shadow:0 16px 34px -26px rgba(29,42,35,.45);color:#3f4d43;font:400 14px/1.75 var(--dc-text,'Manrope',sans-serif);letter-spacing:.005em;text-wrap:pretty}
 html body #detailModal .detail-text:before{content:'Об этом месте';position:absolute;top:17px;left:24px;color:#9a7a2f;font:600 10px/1 var(--dc-mono,'IBM Plex Mono',monospace);letter-spacing:.18em;text-transform:uppercase}
