@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: filmuz
+    runtime: node
+    plan: 0.5c-512mb
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/config
+    domains:
+      - filmuz.app
+    disk:
+      name: filmuz-profile-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: FILMUZ_USERS_FILE
+        value: /var/data/filmuz-users.json
+      - key: FILMUZ_GOOGLE_CLIENT_ID
+        sync: false
+      - key: FILMUZ_GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: FILMUZ_SESSION_SECRET
+        generateValue: true
+      - key: ANTHROPIC_API_KEY
+        sync: false

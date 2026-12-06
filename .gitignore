@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Secrets and local data: never commit
+.env
+.env.*
+!.env.example
+.filmuz-google-client-id
+.filmuz-users.json
+
+# Server runtime files
+.map-server.pid
+.map-server.log
+
+# Archives and large media not used by the site
+*.zip
+*.mp4
+*hook_overlay*
+
+# Editor and tool folders
+.claude/
+.vscode/

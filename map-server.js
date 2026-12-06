@@ -129,8 +129,103 @@ function writeUsers(users) {
   fs.writeFileSync(temporaryFile, JSON.stringify(users, null, 2), {encoding:'utf8',mode:0o600});
   fs.renameSync(temporaryFile, usersFile);
 }
+// ---------------------------------------------------------------------------
+// AI assistant: Claude answers with the site's own catalog as context.
+// Credentials: ANTHROPIC_API_KEY in .env (local) or the host's secret settings.
+// ---------------------------------------------------------------------------
+const Anthropic = require('@anthropic-ai/sdk').default;
+const aiModel = process.env.FILMUZ_AI_MODEL || 'claude-opus-5-5';
+const aiEnabled = Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
+const aiClient = aiEnabled ? new Anthropic({timeout:45000, maxRetries:1}) : null;
+const aiRate = new Map();
+function aiAllowed(ip) {
+  const now = Date.now(), windowMs = 10 * 60 * 1000, limit = 30;
+  const hits = (aiRate.get(ip) || []).filter(t => now - t < windowMs);
+  if (hits.length >= limit) { aiRate.set(ip, hits); return false; }
+  hits.push(now); aiRate.set(ip, hits);
+  if (aiRate.size > 5000) for (const [key, list] of aiRate) if (!list.some(t => now - t < windowMs)) aiRate.delete(key);
+  return true;
+}
+const aiReplySchema = {
+  type:'object',
+  properties:{
+    reply:{type:'string', description:'Answer to the user in their language, plain text, 1-6 short sentences or a short list.'},
+    places:{type:'array', items:{type:'string'}, description:'Exact catalog names (field "name") to show as cards, best first, at most 4. Empty when no place fits or the question is not about places.'},
+    add_all_to_route:{type:'boolean', description:'True only when the user asked for a route or itinerary through several places.'}
+  },
+  required:['reply','places','add_all_to_route'],
+  additionalProperties:false
+};
+const aiSystemPrompt = [
+  'You are the AI assistant of FILM.UZ, a catalog of filming locations in Uzbekistan for directors, producers, photographers and location scouts.',
+  'Help people choose places for a shoot: match locations to a genre, mood, scene, season, time of day, budget or crew size; compare places; plan a route through several of them; give practical tips (best light, access and permits, shot ideas, logistics between cities, weather by season).',
+  'Recommend only places from the CATALOG in the user message, using their exact "name" values in "places". Never invent catalog places. You may mention general facts about Uzbekistan, but say so when something is not in the catalog.',
+  'Reply in the language the user writes in (Russian, Uzbek or English); the interface language is given as a hint. Be warm, concrete and brief: no markdown headings, no tables, at most a short dash list.',
+  'When the request is vague, give your best suggestions and ask one short clarifying question at the end.',
+  'If asked about something unrelated to filming, travel or locations in Uzbekistan, answer in one sentence and steer back to how you can help with the shoot.',
+  'If distances from the user are provided, use them for "nearby" questions.'
+].join('\n');
+function cleanAiMessages(list) {
+  if (!Array.isArray(list)) return null;
+  const messages = list.slice(-12).map(m => ({role:m && m.role === 'assistant' ? 'assistant' : 'user', content:String(m && m.content || '').slice(0, 2000).trim()})).filter(m => m.content);
+  while (messages.length && messages[0].role !== 'user') messages.shift();
+  if (!messages.length || messages[messages.length - 1].role !== 'user') return null;
+  return messages;
+}
+function cleanCatalog(list) {
+  if (!Array.isArray(list)) return [];
+  return list.slice(0, 200).map(loc => {
+    const pick = {};
+    for (const key of ['name','city','region','type','tag','best','access','description','rating','distanceKm']) if (loc && loc[key] !== undefined && loc[key] !== null) pick[key] = typeof loc[key] === 'number' ? loc[key] : String(loc[key]).slice(0, 600);
+    for (const key of ['genres','shot']) if (loc && Array.isArray(loc[key])) pick[key] = loc[key].slice(0, 8).map(v => String(v).slice(0, 60));
+    return pick;
+  }).filter(loc => loc.name);
+}
+async function handleAi(req, res) {
+  if (!sameOrigin(req)) { json(res, 403, {error:'Запрос отклонён.'}); return; }
+  if (!aiClient) { json(res, 503, {error:'ai_not_configured'}); return; }
+  const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+  if (!aiAllowed(ip)) { json(res, 429, {error:'Слишком много вопросов подряд. Подождите несколько минут.'}); return; }
+  let body;
+  try { body = await parseBody(req, 64000); } catch { json(res, 400, {error:'Некорректный запрос.'}); return; }
+  const messages = cleanAiMessages(body.messages);
+  if (!messages) { json(res, 400, {error:'Некорректный запрос.'}); return; }
+  const catalog = cleanCatalog(body.catalog);
+  const language = ['ru','en','uz'].includes(body.language) ? body.language : 'ru';
+  const route = Array.isArray(body.route) ? body.route.slice(0, 30).map(v => String(v).slice(0, 80)) : [];
+  const today = new Intl.DateTimeFormat('ru-RU', {timeZone:'Asia/Tashkent', weekday:'long', day:'numeric', month:'long', year:'numeric'}).format(new Date());
+  const context = `CATALOG (JSON):\n${JSON.stringify(catalog)}\n\nInterface language: ${language}. Today in Tashkent: ${today}.${route.length ? `\nPlaces already in the user's route: ${route.join(', ')}.` : ''}`;
+  // The catalog goes into the latest user turn so the system prompt stays stable and cacheable.
+  const last = messages[messages.length - 1];
+  const apiMessages = [...messages.slice(0, -1), {role:'user', content:`${context}\n\nUSER MESSAGE:\n${last.content}`}];
+  try {
+    const response = await aiClient.beta.messages.create({
+      model:aiModel,
+      max_tokens:2000,
+      betas:['server-side-fallback-2026-07-01'],
+      fallbacks:'default',
+      system:[{type:'text', text:aiSystemPrompt, cache_control:{type:'ephemeral'}}],
+      output_config:{effort:'low', format:{type:'json_schema', schema:aiReplySchema}},
+      messages:apiMessages
+    });
+    if (response.stop_reason === 'refusal') { json(res, 200, {reply:'Не могу помочь с этим запросом. Спросите о локациях для съёмки в Узбекистане.', places:[], addAllToRoute:false}); return; }
+    const text = response.content.filter(b => b.type === 'text').map(b => b.text).join('');
+    let data;
+    try { data = JSON.parse(text); } catch { throw new Error('AI returned invalid JSON'); }
+    const names = new Set(catalog.map(loc => loc.name));
+    const places = (Array.isArray(data.places) ? data.places : []).filter(name => names.has(name)).slice(0, 4);
+    json(res, 200, {reply:String(data.reply || '').slice(0, 4000), places, addAllToRoute:Boolean(data.add_all_to_route) && places.length > 1});
+  } catch (error) {
+    if (error instanceof Anthropic.AuthenticationError || error instanceof Anthropic.PermissionDeniedError) { log('AI auth failed'); json(res, 503, {error:'ai_not_configured'}); return; }
+    if (error instanceof Anthropic.RateLimitError) { log('AI rate limited'); json(res, 503, {error:'ai_busy'}); return; }
+    if (error instanceof Anthropic.APIError) { log(`AI API error ${error.status}`); json(res, 502, {error:'ai_failed'}); return; }
+    log(`AI error: ${String(error.message).replace(/[^A-Za-z0-9_ :.-]/g, '').slice(0, 120)}`);
+    json(res, 502, {error:'ai_failed'});
+  }
+}
 async function handleApi(req, res, pathname) {
-  if (pathname === '/api/config' && req.method === 'GET') { json(res, 200, {clientId:getClientId(),authReady:Boolean(getClientId() && configuredGoogleClientSecret)}); return; }
+  if (pathname === '/api/config' && req.method === 'GET') { json(res, 200, {clientId:getClientId(),authReady:Boolean(getClientId() && configuredGoogleClientSecret),aiReady:aiEnabled}); return; }
+  if (pathname === '/api/ai' && req.method === 'POST') { await handleAi(req, res); return; }
   if (pathname === '/api/me' && req.method === 'GET') { json(res, 200, {user:currentUser(req)}); return; }
   if (pathname === '/api/logout' && req.method === 'POST') {
     if (!sameOrigin(req)) { json(res, 403, {error:'Запрос отклонён.'}); return; }

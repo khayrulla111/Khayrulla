@@ -53,3 +53,16 @@ The `.env` file and profile store are ignored by Git. In production, define the 
 The Google account must be permitted by the consent screen's audience settings. If Google reports `origin_mismatch`, add the exact browser origin (including port) to **Authorized JavaScript origins**. Popup mode exchanges the code using that page origin; it does not navigate to a separate redirect page.
 
 User profiles are stored by Google's stable account subject (`sub`) in `FILMUZ_USERS_FILE`; saved locations, routes, and projects remain in the website's existing browser local storage.
+## Render deployment (Node hosting)
+
+The root `render.yaml` prepares a Render Node web service in Frankfurt. It serves the website and `/api/*` from the same HTTPS origin, uses Render's `PORT`, and stores the JSON profile database on a 1 GB persistent disk at `/var/data/filmuz-users.json`. The blueprint prompts for the matching Google Client ID and Client Secret during initial setup and generates a server-only session secret. No secret is stored in the repository.
+
+Deployment steps:
+
+1. Connect the GitHub repository containing this project to Render and create a Blueprint from `render.yaml`.
+2. Enter `FILMUZ_GOOGLE_CLIENT_ID` and the matching `FILMUZ_GOOGLE_CLIENT_SECRET` in Render's setup form. Render generates `FILMUZ_SESSION_SECRET`.
+3. Deploy and check the service at its `onrender.com` address before changing the live domain.
+4. Add `filmuz.app` as a custom domain in Render. Follow the exact DNS records shown in the dashboard, then wait for domain verification and HTTPS.
+5. In Google Cloud, keep `https://filmuz.app` and the local origins listed above under **Authorized JavaScript origins**. Leave **Authorized redirect URIs** empty for this popup flow.
+
+Render requires a paid web service for a persistent disk. Its current smallest paid web compute is $7/month, with disk storage at $0.25 per GB/month. The configured 1 GB disk adds about $0.25/month. Review [Render pricing](https://render.com/pricing), [persistent disk behavior](https://render.com/docs/disks), and [custom domain setup](https://render.com/docs/custom-domains) before creating the service. A persistent disk is limited to one service instance, which fits this single-instance JSON profile store.
