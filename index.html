@@ -3,6 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* Screens wider than 1920px: scale the whole page so it keeps the 1920 layout. */(function(){var d=document.documentElement;function fit(){var z=innerWidth>1920?innerWidth/1920:1;d.style.zoom=z>1?z.toFixed(4):'';d.style.setProperty('--z',z.toFixed(4));d.classList.toggle('fz-zoom',z>1)}fit();addEventListener('resize',fit)})()</script>
+<style>
+/* Viewport units grow with zoom: divide them back so screen-high things still fit the screen. */
+html.fz-zoom body,html.fz-zoom .app{min-height:calc(100vh / var(--z))}
+html.fz-zoom .modal{max-height:calc(93vh / var(--z))}
+html.fz-zoom body .ai-panel{height:min(610px,calc(100dvh / var(--z) - 120px))}
+html.fz-zoom #mapPage .map-view{height:min(calc(68vh / var(--z)),700px)!important}
+html.fz-zoom body .filters{max-height:calc(100vh / var(--z) - 116px)}
+html.fz-zoom body .lp-golden{height:calc(280vh / var(--z))}
+html.fz-zoom body .lp-golden-stick{height:calc(100vh / var(--z) - 110px)}
+html.fz-zoom body .vfx-frame{width:min(100%,calc((100vh / var(--z) - 230px) * var(--r)))}
+html.fz-zoom body .vfx-strip{max-height:calc(100vh / var(--z) - 220px)}
+</style>
   <meta name="theme-color" content="#f4f2eb">
   <meta name="description" content="FILM.UZ — интерактивный гид по кинематографическим локациям Узбекистана.">
   <title>FILM.UZ — локации для вашей истории</title>
