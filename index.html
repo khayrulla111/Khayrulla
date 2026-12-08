@@ -86,6 +86,20 @@ html body #detailModal .detail-actions .button.secondary{background:#fffdf8;bord
   html body .topbar .brand{font-size:22px}
 }
 /* Footer wordmark: show the whole word, no cropping at the bottom */
+@media (min-width:1181px){
+html body{--pw:min(100%,1440px);--pg:max(46px,calc((100% - var(--pw))/2 + 72px))}
+html body main.page{padding-left:72px;padding-right:72px}
+html body header.topbar{padding-left:var(--pg);padding-right:var(--pg)}
+html body header.topbar::before,html body header.topbar.dc-scrolled::before{left:calc(var(--pg) - 30px);right:calc(var(--pg) - 30px)}
+}
+@media (min-width:1600px){
+html body{--pw:min(100% - 64px,1880px)}
+html body main.page{max-width:var(--pw);padding-left:72px;padding-right:72px}
+html body .explore-layout{grid-template-columns:260px minmax(0,1fr)}
+html body #locationGrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+html body header.topbar{padding-left:var(--pg);padding-right:var(--pg)}
+html body header.topbar::before,html body header.topbar.dc-scrolled::before{left:calc(var(--pg) - 30px);right:calc(var(--pg) - 30px)}
+}
 html body footer.footer{container-type:inline-size}
 html body footer.footer .dc-sticker.round{left:auto;top:auto;right:calc(4cqw + 150px);bottom:calc(min(21cqw,280px) * .8);z-index:2}
 @media (max-width:760px){html body footer.footer .dc-sticker.round{display:none}html body footer.footer{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}}
@@ -2229,7 +2243,7 @@ document.addEventListener('click',event=>{const button=event.target.closest('[da
     const ind=document.createElement('span');ind.className='dc-nav-ind';ind.setAttribute('aria-hidden','true');
     topnav.prepend(ind);topnav.classList.add('dc-has-ind');
     const place=()=>{const a=topnav.querySelector('.nav-btn.active');if(!a||!a.offsetWidth){ind.style.opacity='0';return}ind.style.opacity='1';ind.style.width=a.offsetWidth+'px';ind.style.translate=a.offsetLeft+'px 0'};
-    place();addEventListener('resize',place);
+    place();addEventListener('resize',place);addEventListener('load',place);requestAnimationFrame(place);
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
     new MutationObserver(place).observe(topnav,{subtree:true,attributes:true,attributeFilter:['class']});
     new MutationObserver(()=>setTimeout(place,30)).observe(root,{attributes:true,attributeFilter:['lang']});
@@ -2611,6 +2625,19 @@ document.addEventListener('click',event=>{const button=event.target.closest('[da
   html body .topbar #focusSearch{display:none}
   html body .topbar .brand{font-size:21px}
 }}
+/* very wide screens: slightly larger type and controls */
+@media (min-width:1900px){
+html body .page-title,html body #locationsPage .page-title{font-size:90px}
+html body .page-subtitle,html body #locationsPage .page-subtitle{font-size:18px}
+html body #locationsPage section.hero h2{font-size:80px;max-width:900px}
+html body #locationsPage section.hero .hero-content{max-width:960px}
+html body #locationsPage section.hero p{font-size:17px}
+html body #locationGrid .location-card{font-size:16px}
+html body #locationGrid .location-card .card-title{font-size:27px}
+html body .topbar .topnav .nav-btn{height:46px;padding:0 26px;font-size:14px}
+html body .topbar .topnav .dc-nav-ind{height:46px;margin-top:-23px}
+html body .topbar .brand{font-size:32px}
+}
 </style>
 <script id="viewfinder-js">
 /* Viewfinder: opens a location's gallery as a camera screen. Time of day uses the real sun times of the point. */
