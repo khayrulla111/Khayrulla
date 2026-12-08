@@ -1546,7 +1546,7 @@ html.mx [data-r="wipe"].is-in{clip-path:inset(0 0 -5% 0)}
     <section class="subpage active" id="locationsPage">
       <div class="page-head"><div><div class="eyebrow">Узбекистан · каталог съёмочных мест</div><h1 class="page-title">Найдите свою локацию</h1><p class="page-subtitle">Места, в которых начинается хорошая история.</p></div><div class="head-meta"><span class="head-count"><i class="live-dot"></i><span id="resultCount">124 локации проверены съёмочной командой</span></span></div></div>
       <div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input class="search-input" id="searchInput" placeholder="Поиск локаций, городов и атмосферы…" autocomplete="off"></div>
-      <section class="hero"><div class="hero-content"><div class="hero-kicker"><i class="live-dot"></i> Локации, которые вдохновляют</div><h2>Найди место.<br>Представь кадр.<br>Сними историю.</h2><p>От древних медресе до горных троп — открой Узбекистан как съёмочную площадку.</p><button class="button small" id="heroExplore">Исследовать локации <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div><span class="hero-photo-credit">Регистан · Самарканд</span><div class="hero-note"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Самарканд, Узбекистан</div></section>
+      <section class="hero"><div class="hero-content"><div class="hero-kicker"><i class="live-dot"></i> Локации, которые вдохновляют</div><h2>Найди место.<br>Представь кадр.<br>Сними историю.</h2><p>От древних медресе до горных троп — открой Узбекистан как съёмочную площадку.</p><div class="hero-ctas"><button class="button small" id="heroExplore">Исследовать локации <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><button class="dna-hero-btn" type="button" data-dna-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12s10 6 10 6"/><path d="M8.5 6.5h7M9.5 9.5h5M9.5 14.5h5M8.5 17.5h7"/></svg><span data-dna-t="open">ДНК фильма</span></button></div></div><span class="hero-photo-credit">Регистан · Самарканд</span><div class="hero-note"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Самарканд, Узбекистан</div></section>
       <div class="quick-row" id="cityChips"><span class="quick-label">Популярные направления</span><button class="chip active" data-city="Все">Все места</button><button class="chip" data-city="Самарканд">Самарканд</button><button class="chip" data-city="Ташкент">Ташкент</button><button class="chip" data-city="Бухара">Бухара</button><button class="chip" data-city="Хива">Хива</button><button class="chip" data-city="Чимган">Чимган</button></div>
       <div class="explore-layout">
         <aside class="filters"><div class="filter-head"><strong>Фильтры</strong><button class="text-btn" id="resetFilters">Сбросить</button></div>
@@ -1666,8 +1666,9 @@ html.mx [data-r="wipe"].is-in{clip-path:inset(0 0 -5% 0)}
     const arrow=d=>`<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
     $('#detailContent').innerHTML=`<button class="modal-close" data-close="detail" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
 <div class="detail-cover fz-slider" data-place="${escapeHtml(x.name)}" data-index="0">${slides.map((p,i)=>`<img class="fz-slide${i?'':' is-on'}" src="${img(p.image,1400)}" ${i?'loading="lazy" ':''}alt="${escapeHtml(x.name)}">`).join('')}<button class="fz-vf-open" type="button" data-viewfinder="${escapeHtml(x.name)}" aria-label="Открыть в видоискателе"><i></i>Видоискатель</button><div class="fz-credit-slot">${photoCreditMarkup(slides[0],'detail-photo-credit')}</div>${many?`<button class="fz-nav fz-prev" type="button" data-slide-step="-1" aria-label="Предыдущее фото">${arrow('m15 5-7 7 7 7')}</button><button class="fz-nav fz-next" type="button" data-slide-step="1" aria-label="Следующее фото">${arrow('m9 5 7 7-7 7')}</button><div class="fz-dots">${slides.map((_,i)=>`<button type="button" class="fz-dot${i?'':' is-on'}" data-slide-to="${i}" aria-label="Фото ${i+1}"></button>`).join('')}</div><span class="fz-count">1 / ${slides.length}</span>`:''}<div class="detail-cover-copy"><h2>${escapeHtml(x.name)}</h2><p>${escapeHtml(x.region)} · ${escapeHtml(x.type)}</p></div></div>
-<div class="detail-body"><div class="detail-tabs" role="tablist"><button class="detail-tab active" data-detail-tab="Описание">Описание</button><button class="detail-tab" data-detail-tab="Галерея">Галерея</button><button class="detail-tab" data-detail-tab="Как снять">Как снять</button><button class="detail-tab" data-detail-tab="Положение">Положение</button></div>
+<div class="detail-body"><div class="detail-tabs" role="tablist"><button class="detail-tab active" data-detail-tab="Описание">Описание</button><button class="detail-tab" data-detail-tab="Галерея">Галерея</button><button class="detail-tab" data-detail-tab="Как снять">Как снять</button><button class="detail-tab" data-detail-tab="Положение">Положение</button><button class="detail-tab dna-tab" data-detail-tab="ДНК">ДНК</button></div>
 <div class="detail-columns"><div class="fz-panels">
+<section data-detail-panel="ДНК" data-dna-panel="${escapeHtml(x.name)}" hidden></section>
 <section data-detail-panel="Описание"><p class="detail-text">${escapeHtml(x.description)}</p><div class="tag-row">${x.genres.map(g=>`<span class="tag">${escapeHtml(g)}</span>`).join('')}<span class="tag">${escapeHtml(x.tag)}</span></div>${goldenHourMarkup(x)}</section>
 <section data-detail-panel="Галерея" hidden><div class="fz-gallery">${slides.map((p,i)=>`<button type="button" class="fz-thumb${i?'':' is-on'}" data-slide-to="${i}"><img loading="lazy" src="${img(p.image,500)}" alt="${escapeHtml(x.name)}"><span>${i+1}</span></button>`).join('')}</div><p class="fz-note">Фото: Wikimedia Commons. Автор и лицензия показаны на обложке.</p></section>
 <section data-detail-panel="Как снять" hidden><div class="fz-shots">${x.shot.map((s,i)=>`<div class="fz-shot"><img loading="lazy" src="${img(slides[(i+1)%slides.length].image,500)}" alt="${escapeHtml(s)}"><div><span class="fz-shot-n">0${i+1}</span><strong>${escapeHtml(s)}</strong></div></div>`).join('')}</div>${goldenHourMarkup(x)}<div class="fz-facts"><div><span>Лучшее время</span><strong>${escapeHtml(x.best)}</strong></div><div><span>Доступ</span><strong>${escapeHtml(x.access)}</strong></div></div></section>
@@ -2877,6 +2878,202 @@ html body .page-loader .fx-arch,html body .page-loader .fx-arch-photo,html body 
   function close(){if(!root)return;root.classList.remove('open');cancelAnimationFrame(raf);if(!document.querySelector('.modal-backdrop.open'))document.body.style.overflow=''}
   window.openViewfinder=open;
   document.addEventListener('click',e=>{const b=e.target.closest('[data-viewfinder]');if(!b)return;e.preventDefault();e.stopPropagation();open(b.dataset.viewfinder)},true);
+})();
+</script>
+<style id="film-dna-style">
+/* Film DNA: a fingerprint of every location (six scales + palette) and a test that builds the DNA of your film. */
+.dna-card{background:#fff;border:1px solid rgba(44,90,67,.18);border-radius:22px;padding:18px 20px 20px;box-shadow:5px 5px 0 var(--dc-yellow);color:var(--dc-ink)}
+.dna-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 11px/1.2 var(--dc-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dc-red)}
+.dna-head b{font-weight:700;color:var(--dc-yellow);letter-spacing:.22em}
+.dna-helix{display:block;width:100%;height:104px;margin:10px 0 4px}
+.dna-axes{display:grid;gap:2px}
+.dna-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,1.6fr) minmax(0,1fr);gap:10px;align-items:center;font:600 10px/1.2 var(--dc-mono);letter-spacing:.05em;text-transform:uppercase;color:rgba(29,42,35,.62);padding:6px 0}
+.dna-row span:last-child{text-align:right}
+.dna-track{position:relative;height:6px;border-radius:999px;background:linear-gradient(90deg,rgba(44,90,67,.14),rgba(196,154,62,.42))}
+.dna-track i{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--dc-red);border:3px solid #fff;box-shadow:0 0 0 1px var(--dc-red);transition:left .35s cubic-bezier(.2,.8,.2,1)}
+.dna-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+.dna-palette{display:flex;align-items:center;gap:6px;font:600 10px var(--dc-mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(29,42,35,.6)}
+.dna-palette i{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(29,42,35,.16)}
+.dna-palette span{margin-right:4px}
+.dna-cta,.dna-hero-btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;border:0;background:var(--dc-red);color:var(--dc-cream);font:600 11.5px/1 var(--dc-mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:3px 3px 0 var(--dc-yellow);transition:transform .2s,box-shadow .2s}
+.dna-cta:hover,.dna-hero-btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--dc-yellow)}
+.dna-cta svg,.dna-hero-btn svg{width:18px;height:18px}
+.hero-ctas{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
+.dna-hero-btn{background:var(--dc-cream);color:var(--dc-red-deep);height:auto;min-height:44px}
+
+.dna-overlay{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;padding:20px;background:rgba(20,34,27,.58);backdrop-filter:blur(6px);opacity:0;transition:opacity .25s}
+.dna-overlay.open{opacity:1}
+.dna-overlay[hidden]{display:none}
+.dna-dialog{position:relative;width:min(1100px,100%);max-height:calc(100dvh - 40px);overflow:auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:radial-gradient(rgba(44,90,67,.08) 1px,transparent 1.3px) 0 0/16px 16px,var(--dc-cream);border:2px solid var(--dc-red);border-radius:28px;box-shadow:8px 8px 0 var(--dc-yellow),0 30px 80px rgba(0,0,0,.3);color:var(--dc-ink);translate:0 16px;transition:translate .35s cubic-bezier(.2,.8,.2,1)}
+.dna-overlay.open .dna-dialog{translate:0 0}
+html.fz-zoom .dna-dialog{max-height:calc(100dvh / var(--z) - 40px)}
+.dna-x{position:absolute;top:14px;right:14px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid rgba(248,244,234,.4);background:rgba(248,244,234,.1);color:var(--dc-cream);font-size:22px;line-height:1;cursor:pointer}
+.dna-x:hover{background:var(--dc-yellow);color:var(--dc-red-deep);border-color:var(--dc-yellow)}
+.dna-left{padding:34px 34px 30px}
+.dna-kicker{font:600 11px var(--dc-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dc-red)}
+.dna-title{margin:10px 0 8px;font:700 clamp(34px,4vw,54px)/.92 var(--dc-caps);text-transform:uppercase;color:var(--dc-red-deep)}
+.dna-title em{display:block;font:400 .62em/1.15 var(--dc-script);text-transform:none;color:var(--dc-yellow);rotate:-3deg;transform-origin:0 50%;margin-top:.12em}
+.dna-sub{margin:0 0 18px;font-size:14.5px;line-height:1.5;color:rgba(29,42,35,.72);max-width:440px}
+.dna-slider{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 10px;padding:9px 0;border-top:1px dashed rgba(44,90,67,.18)}
+.dna-slider span{font:600 10px var(--dc-mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(29,42,35,.66)}
+.dna-slider span:nth-child(2){text-align:right}
+.dna-slider input{grid-column:1/-1;width:100%;accent-color:var(--dc-red);cursor:pointer}
+.dna-genres{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dna-genres p{width:100%;margin:6px 0 0;font:600 10px var(--dc-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dc-red)}
+.dna-chip{height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(44,90,67,.3);background:#fff;color:var(--dc-red-deep);font:600 11px var(--dc-mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.dna-chip.on{background:var(--dc-red);border-color:var(--dc-red);color:var(--dc-cream);box-shadow:2px 2px 0 var(--dc-yellow)}
+.dna-right{position:relative;padding:34px 30px 28px;background:radial-gradient(rgba(248,244,234,.07) 1px,transparent 1.4px) 0 0/16px 16px,linear-gradient(150deg,#2f5f47,#1f4030);color:var(--dc-cream);border-radius:0 26px 26px 0}
+.dna-right .dna-head{color:rgba(248,244,234,.8)}
+.dna-seq{margin:4px 0 0;font:600 12px var(--dc-mono);letter-spacing:.32em;color:var(--dc-yellow);word-break:break-all}
+.dna-right .dna-helix{height:120px;margin:12px 0 18px}
+.dna-hits{display:grid;gap:10px;margin:8px 0 0;padding:0;list-style:none}
+.dna-hit{display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;padding:8px 12px 8px 8px;border-radius:16px;border:1px solid rgba(248,244,234,.16);background:rgba(248,244,234,.07);color:inherit;text-align:left;cursor:pointer;transition:background .2s,transform .2s}
+.dna-hit:hover{background:rgba(248,244,234,.15);transform:translateX(3px)}
+.dna-hit img{width:58px;height:46px;border-radius:10px;object-fit:cover}
+.dna-hit b{display:block;font:700 18px/1.05 var(--dc-caps);text-transform:uppercase;letter-spacing:.01em}
+.dna-hit small{font:600 10px var(--dc-mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(248,244,234,.62)}
+.dna-hit em{font:700 22px/1 var(--dc-caps);font-style:normal;color:var(--dc-yellow)}
+.dna-hit em small{display:block;font-size:8.5px;color:rgba(248,244,234,.55);letter-spacing:.12em;text-align:right}
+.dna-hit:first-child{border-color:var(--dc-yellow);background:rgba(196,154,62,.16)}
+@media (max-width:860px){
+.dna-overlay{padding:10px;place-items:end center}
+.dna-dialog{grid-template-columns:1fr;border-radius:24px;max-height:calc(100dvh - 20px)}
+.dna-left{padding:26px 20px 18px}
+.dna-right{border-radius:0 0 22px 22px;padding:24px 18px 22px}
+.dna-x{border-color:rgba(44,90,67,.3);background:#fff;color:var(--dc-red-deep)}
+.dna-row{grid-template-columns:minmax(0,1fr) minmax(70px,1.2fr) minmax(0,1fr);gap:8px;font-size:9px}
+}
+@media (prefers-reduced-motion:reduce){.dna-overlay,.dna-dialog,.dna-track i{transition:none}}
+</style>
+<script id="film-dna">
+/* Film DNA. Each location gets six scales (0..10) and a three-colour palette:
+   0 era: ancient..modern, 1 setting: city..nature, 2 scale: intimate..epic,
+   3 mood: light..dramatic, 4 palette: cool..warm, 5 crowd: busy..quiet. */
+(function(){
+  const DNA={
+    'Регистан':[1,1,10,5,8,3,'#2f6fa8','#d9a441','#c98d4f'],
+    'Старый Ташкент':[4,1,5,5,7,3,'#c9a27a','#7a8f5b','#e8dcc4'],
+    'Чимган':[5,10,9,4,4,8,'#6d8b5a','#9fb4c7','#ece7dc'],
+    'Бухара':[1,1,7,5,9,5,'#c8a26b','#8a5a2b','#e9d8b4'],
+    'Ичан-Кала':[1,1,8,6,9,6,'#d1a668','#3d8fb0','#f0e2c3'],
+    'Горы Заамина':[5,10,9,5,3,10,'#3f5f3b','#8aa1b8','#d8d2c4'],
+    'Шахи-Зинда':[1,1,4,6,3,7,'#1f6fa8','#48a6b8','#e6dcc8'],
+    'Чарвак':[6,9,8,2,3,6,'#2f8fb0','#8fb27a','#e9e4d6'],
+    'Крепость Арк':[1,1,8,7,9,6,'#b88a55','#e1c89b','#6e4a2b'],
+    'Гур-Эмир':[1,1,6,7,5,7,'#1d5fa0','#c9a24e','#e8dfcd'],
+    'Биби-Ханым':[1,1,9,6,6,6,'#2a74a8','#c49a5e','#ebe0cb'],
+    'Обсерватория Улугбека':[2,3,3,5,7,9,'#b08a5e','#6f8f6b','#efe6d3'],
+    'Ляби-Хауз':[2,3,4,2,7,4,'#4f8a6a','#c9a36b','#d8e6e0'],
+    'Чор-Минор':[2,1,2,3,6,7,'#3aa0b0','#c4a070','#f0e6d2'],
+    'Ситораи Мохи-Хоса':[3,3,5,4,6,8,'#d8c08a','#6e9a7a','#b04a3a'],
+    'Мавзолей Саманидов':[0,3,2,6,8,9,'#b98d5a','#7d6a4f','#e6d5b8'],
+    'Калта-Минор':[1,1,5,4,6,6,'#2e8fae','#5fb3a5','#d9b77c'],
+    'Хаст-Имам':[2,1,7,5,6,6,'#2a6fa3','#cdb488','#efe7d6'],
+    'Метро «Космонавтлар»':[8,0,5,8,2,5,'#1c3f6e','#6aa8d8','#c9c2b8'],
+    'Муйнак':[7,8,9,10,7,10,'#c9b089','#7a6a58','#9fb7c4'],
+    'Аяз-Кала':[0,7,9,8,9,10,'#c79b62','#e3c99a','#8aa0b6'],
+    'Ак-Сарай':[1,2,10,6,7,7,'#2c6aa0','#c8a36e','#e8dcc6'],
+    'Дворец Худояр-хана':[3,2,7,3,6,7,'#3a8f8f','#d6b16a','#f0e8d8'],
+    'Амирсой':[10,9,8,2,2,6,'#dfe6ec','#4f7a5a','#9ab9d6']
+  };
+  const AX=[
+    {ru:['Древность','Современность'],en:['Ancient','Modern'],uz:['Qadimiy','Zamonaviy']},
+    {ru:['Город','Природа'],en:['City','Nature'],uz:['Shahar','Tabiat']},
+    {ru:['Камерно','Эпично'],en:['Intimate','Epic'],uz:['Kamer','Epik']},
+    {ru:['Светло','Драматично'],en:['Light','Dramatic'],uz:['Yorqin','Dramatik']},
+    {ru:['Холодно','Тепло'],en:['Cool','Warm'],uz:['Sovuq','Iliq']},
+    {ru:['Людно','Тихо'],en:['Busy','Quiet'],uz:['Gavjum','Sokin']}
+  ];
+  const T={
+    ru:{tab:'ДНК',kicker:'Film DNA · ДНК локации',palette:'Палитра',cta:'Сравнить с моим фильмом',open:'ДНК фильма',title:'ДНК вашего фильма',titleEm:'найдём ему место',sub:'Подвиньте шесть шкал и выберите жанр — мы соберём генетический код вашей истории и покажем локации, которые совпадают с ним.',genre:'Жанр',yours:'Ваш код',results:'Лучшие совпадения',match:'совпадение',close:'Закрыть'},
+    en:{tab:'DNA',kicker:'Film DNA · location DNA',palette:'Palette',cta:'Compare with my film',open:'Film DNA',title:'Your film’s DNA',titleEm:'let’s find its place',sub:'Move six scales and pick a genre — we build the genetic code of your story and show the locations that match it.',genre:'Genre',yours:'Your code',results:'Best matches',match:'match',close:'Close'},
+    uz:{tab:'DNK',kicker:'Film DNA · maskan DNKsi',palette:'Ranglar',cta:'Filmim bilan solishtirish',open:'Film DNKsi',title:'Filmingiz DNKsi',titleEm:'unga joy topamiz',sub:'Oltita shkalani suring va janrni tanlang — hikoyangizning genetik kodini tuzamiz va unga mos maskanlarni ko‘rsatamiz.',genre:'Janr',yours:'Sizning kodingiz',results:'Eng mos maskanlar',match:'moslik',close:'Yopish'}
+  };
+  const GENRES=['Драма','Исторический','Романтика','Документальный','Экшен'];
+  const lang=()=>['en','uz'].includes(document.documentElement.lang)?document.documentElement.lang:'ru';
+  const t=k=>T[lang()][k];
+  const tv=s=>{try{return typeof translateValue==='function'?translateValue(s,lang()):s}catch{return s}};
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const locs=()=>{try{return typeof locations!=='undefined'?locations:[]}catch{return[]}};
+  const photo=x=>{try{if(typeof img==='function')return img(x.image,300)}catch{}return String(x.image||'').replace('local:','')};
+  const seq=v=>v.map(n=>'ACGT'[n%4]+'TGCA'[Math.floor(n/3)%4]).join('');
+
+  /* Double helix: two strands, rungs coloured by the palette, rung thickness by the scales. */
+  function helix(v,pal,w=600,h=110,n=30,strand=['#244a37','#c49a3e']){
+    const mid=h/2,amp=h*.36,pts=[[],[]];let rungs='';
+    for(let i=0;i<n;i++){
+      const x=10+i*(w-20)/(n-1),ph=i*.5+v[0]*.08,sn=Math.sin(ph),y1=mid+amp*sn,y2=mid-amp*sn,depth=(Math.cos(ph)+1)/2,val=v[i%6];
+      pts[0].push([x,y1]);pts[1].push([x,y2]);
+      rungs+=`<line x1="${x.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${pal[i%3]}" stroke-width="${(2.2+val*.42).toFixed(1)}" stroke-linecap="round" opacity="${(.35+depth*.6).toFixed(2)}"/>`;
+      rungs+=`<circle cx="${x.toFixed(1)}" cy="${y1.toFixed(1)}" r="${(2.4+depth*2.6).toFixed(1)}" fill="${strand[0]}" opacity="${(.45+depth*.55).toFixed(2)}"/><circle cx="${x.toFixed(1)}" cy="${y2.toFixed(1)}" r="${(2.4+(1-depth)*2.6).toFixed(1)}" fill="${strand[1]}" opacity="${(.45+(1-depth)*.55).toFixed(2)}"/>`;
+    }
+    const path=p=>'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' L');
+    return `<svg class="dna-helix" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${path(pts[0])}" fill="none" stroke="${strand[0]}" stroke-width="2" opacity=".55"/><path d="${path(pts[1])}" fill="none" stroke="${strand[1]}" stroke-width="2" opacity=".55"/>${rungs}</svg>`;
+  }
+  const rows=v=>AX.map((a,i)=>`<div class="dna-row"><span>${a[lang()][0]}</span><div class="dna-track"><i style="left:${v[i]*10}%"></i></div><span>${a[lang()][1]}</span></div>`).join('');
+
+  /* ---- DNA tab inside the location card ---- */
+  function fillPanel(){
+    const panel=document.querySelector('#detailContent [data-dna-panel]');
+    const tab=document.querySelector('#detailContent .dna-tab');
+    if(tab)tab.textContent=t('tab');
+    if(!panel)return;
+    const d=DNA[panel.dataset.dnaPanel];
+    if(!d){panel.remove();tab&&tab.remove();return}
+    const v=d.slice(0,6),pal=d.slice(6);
+    panel.innerHTML=`<div class="dna-card"><div class="dna-head"><span>${t('kicker')}</span><b>${seq(v)}</b></div>${helix(v,pal)}<div class="dna-axes">${rows(v)}</div><div class="dna-foot"><div class="dna-palette"><span>${t('palette')}</span>${pal.map(c=>`<i style="background:${c}" title="${c}"></i>`).join('')}</div><button type="button" class="dna-cta" data-dna-open="${esc(panel.dataset.dnaPanel)}">${t('cta')}</button></div></div>`;
+  }
+  const detail=document.getElementById('detailContent');
+  if(detail)new MutationObserver(()=>{const p=detail.querySelector('[data-dna-panel]');if(p&&!p.firstChild)fillPanel()}).observe(detail,{childList:true});
+
+  /* ---- the Film DNA test ---- */
+  let root=null,state={v:[5,5,5,5,5,5],g:[]};
+  function warmPalette(v){const w=v[4]/10,d=v[3]/10;
+    const mix=(a,b,k)=>'#'+[0,1,2].map(i=>Math.round(parseInt(a.substr(1+i*2,2),16)*(1-k)+parseInt(b.substr(1+i*2,2),16)*k).toString(16).padStart(2,'0')).join('');
+    return [mix('#3d7fb5','#d8913a',w),mix('#e9e2cf',d>.5?'#6b4a3a':'#f2d27a',Math.abs(d-.5)*1.4),mix('#7fb8a8','#c46a3a',w*.8)];}
+  function score(x){const d=DNA[x.name];if(!d)return 0;let diff=0;for(let i=0;i<6;i++)diff+=Math.abs(state.v[i]-d[i]);const axis=1-diff/60;
+    if(!state.g.length)return axis;const hit=state.g.filter(g=>(x.genres||[]).includes(g)).length/state.g.length;return axis*.72+hit*.28}
+  function results(){
+    const list=locs().filter(x=>DNA[x.name]).map(x=>[x,score(x)]).sort((a,b)=>b[1]-a[1]).slice(0,5);
+    return list.map(([x,s])=>`<li><button type="button" class="dna-hit" data-card="${esc(x.name)}"><img src="${esc(photo(x))}" alt="" loading="lazy"><span><b>${esc(tv(x.name))}</b><small>${esc(tv(x.city))} · ${esc(tv(x.type))}</small></span><em>${Math.round(s*100)}%<small>${t('match')}</small></em></button></li>`).join('');
+  }
+  function paintRight(){
+    if(!root)return;const pal=warmPalette(state.v);
+    root.querySelector('.dna-seq').textContent=seq(state.v);
+    root.querySelector('.dna-right-helix').innerHTML=helix(state.v,pal,600,120,30,['#f8f4ea','#c49a3e']);
+    root.querySelector('.dna-hits').innerHTML=results();
+  }
+  function build(){
+    root=document.createElement('div');root.className='dna-overlay';root.hidden=true;root.dataset.lang=lang();
+    root.innerHTML=`<div class="dna-dialog" role="dialog" aria-modal="true" aria-label="${t('title')}"><button type="button" class="dna-x" aria-label="${t('close')}">×</button>
+      <div class="dna-left"><div class="dna-kicker">Film DNA</div><h2 class="dna-title">${t('title')}<em>${t('titleEm')}</em></h2><p class="dna-sub">${t('sub')}</p>
+      ${AX.map((a,i)=>`<label class="dna-slider"><span>${a[lang()][0]}</span><span>${a[lang()][1]}</span><input type="range" min="0" max="10" step="1" value="${state.v[i]}" data-axis="${i}" aria-label="${a[lang()][0]} — ${a[lang()][1]}"></label>`).join('')}
+      <div class="dna-genres"><p>${t('genre')}</p>${GENRES.map(g=>`<button type="button" class="dna-chip${state.g.includes(g)?' on':''}" data-genre="${esc(g)}">${esc(tv(g))}</button>`).join('')}</div></div>
+      <div class="dna-right"><div class="dna-head"><span>${t('yours')}</span></div><p class="dna-seq"></p><div class="dna-right-helix"></div><div class="dna-head"><span>${t('results')}</span></div><ul class="dna-hits"></ul></div></div>`;
+    document.body.appendChild(root);
+    root.addEventListener('input',e=>{const r=e.target.closest('[data-axis]');if(r){state.v[+r.dataset.axis]=+r.value;paintRight()}});
+    root.addEventListener('click',e=>{
+      if(e.target===root||e.target.closest('.dna-x')){close();return}
+      const g=e.target.closest('[data-genre]');if(g){const k=g.dataset.genre;state.g=state.g.includes(k)?state.g.filter(x=>x!==k):[...state.g,k];g.classList.toggle('on');paintRight();return}
+      if(e.target.closest('.dna-hit'))close();
+    });
+  }
+  function open(from){
+    const d=from&&DNA[from];if(d)state.v=d.slice(0,6);
+    if(root&&root.dataset.lang!==lang()){root.remove();root=null}
+    if(!root)build();else root.querySelectorAll('[data-axis]').forEach(r=>r.value=state.v[+r.dataset.axis]);
+    paintRight();root.hidden=false;requestAnimationFrame(()=>root.classList.add('open'));document.body.style.overflow='hidden';
+    setTimeout(()=>root.querySelector('[data-axis]').focus({preventScroll:true}),60);
+  }
+  function close(){if(!root||root.hidden)return;root.classList.remove('open');setTimeout(()=>{root.hidden=true},250);if(!document.querySelector('.modal-backdrop.open'))document.body.style.overflow=''}
+  window.openFilmDNA=open;
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-dna-open]');if(!b)return;e.preventDefault();e.stopPropagation();open(b.dataset.dnaOpen||'')},true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root&&!root.hidden)close()});
+
+  /* language switch: relabel the hero button and the open card */
+  const relabel=()=>{document.querySelectorAll('[data-dna-t]').forEach(n=>n.textContent=t(n.dataset.dnaT));const p=document.querySelector('#detailContent [data-dna-panel]');if(p){p.innerHTML='';fillPanel()}};
+  new MutationObserver(relabel).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  relabel();
 })();
 </script>
 </body>
