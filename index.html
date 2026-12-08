@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>/* Screens wider than 1920px: scale the whole page so it keeps the 1920 layout. */(function(){var d=document.documentElement;function fit(){var z=innerWidth>1920?innerWidth/1920:1;d.style.zoom=z>1?z.toFixed(4):'';d.style.setProperty('--z',z.toFixed(4));d.classList.toggle('fz-zoom',z>1)}fit();addEventListener('resize',fit)})()</script>
+<script>/* Screens wider than 1920px: scale the whole page so it keeps the 1920 layout. */(function(){var d=document.documentElement;/* mouse coordinates are screen px; divide by this before placing things inside the zoomed page */window.fzZ=function(){return parseFloat(d.style.zoom)||1};function fit(){var z=innerWidth>1920?innerWidth/1920:1;d.style.zoom=z>1?z.toFixed(4):'';d.style.setProperty('--z',z.toFixed(4));d.classList.toggle('fz-zoom',z>1)}fit();addEventListener('resize',fit)})()</script>
 <style>
 /* Viewport units grow with zoom: divide them back so screen-high things still fit the screen. */
 html.fz-zoom body,html.fz-zoom .app{min-height:calc(100vh / var(--z))}
@@ -2088,7 +2088,7 @@ document.addEventListener('click',event=>{const button=event.target.closest('[da
     const light=document.createElement('div');light.className='pm-cursor-light';document.body.appendChild(light);
     let x=innerWidth/2,y=innerHeight/3,tx=x,ty=y;
     addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY},{passive:true});
-    (function loop(){x+=(tx-x)*.08;y+=(ty-y)*.08;light.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;requestAnimationFrame(loop)})();
+    (function loop(){x+=(tx-x)*.08;y+=(ty-y)*.08;const z=fzZ();light.style.transform=`translate3d(${(x/z).toFixed(1)}px,${(y/z).toFixed(1)}px,0)`;requestAnimationFrame(loop)})();
   }
 })();
 </script>
@@ -2268,8 +2268,8 @@ document.addEventListener('click',event=>{const button=event.target.closest('[da
   document.addEventListener('pointerdown',e=>{
     const el=e.target.closest&&e.target.closest('.chip,.type-option,.topnav .nav-btn,.ai-panel .ai-suggestions button,.button');
     if(!el)return;
-    const r=el.getBoundingClientRect(),size=Math.max(r.width,r.height)*2.2,s=document.createElement('span');
-    s.className='dc-ripple';s.style.cssText=`width:${size}px;height:${size}px;left:${e.clientX-r.left-size/2}px;top:${e.clientY-r.top-size/2}px`;
+    const z=fzZ(),r=el.getBoundingClientRect(),size=Math.max(r.width,r.height)*2.2/z,s=document.createElement('span');
+    s.className='dc-ripple';s.style.cssText=`width:${size}px;height:${size}px;left:${(e.clientX-r.left)/z-size/2}px;top:${(e.clientY-r.top)/z-size/2}px`;
     el.appendChild(s);s.addEventListener('animationend',()=>s.remove());
   });
 
@@ -2330,7 +2330,7 @@ document.addEventListener('click',event=>{const button=event.target.closest('[da
     if(e.pointerType!=='mouse')return;
     tx=e.clientX;ty=e.clientY;
     if(!shown){x=tx;y=ty;shown=true;ring.classList.add('is-on');dot.classList.add('is-on')}
-    dot.style.transform=`translate3d(${tx}px,${ty}px,0)`;
+    dot.style.transform=`translate3d(${tx/fzZ()}px,${ty/fzZ()}px,0)`;
     classify(e.target);
   },{passive:true});
   // Re-check what is under the pointer when content moves without the mouse moving (scroll, modal opens).
@@ -2348,7 +2348,7 @@ document.addEventListener('click',event=>{const button=event.target.closest('[da
   document.addEventListener('pointerdown',()=>ring.classList.add('is-down'));
   document.addEventListener('pointerup',()=>ring.classList.remove('is-down'));
   document.documentElement.addEventListener('pointerleave',()=>{ring.classList.remove('is-on');dot.classList.remove('is-on');shown=false});
-  (function loop(){x+=(tx-x)*.18;y+=(ty-y)*.18;ring.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;requestAnimationFrame(loop)})();
+  (function loop(){x+=(tx-x)*.18;y+=(ty-y)*.18;const z=fzZ();ring.style.transform=`translate3d(${(x/z).toFixed(1)}px,${(y/z).toFixed(1)}px,0)`;requestAnimationFrame(loop)})();
 })();
 </script>
 <script id="long-pages-js">
@@ -2652,6 +2652,44 @@ html body #locationGrid .location-card .card-title{font-size:27px}
 html body .topbar .topnav .nav-btn{height:46px;padding:0 26px;font-size:14px}
 html body .topbar .topnav .dc-nav-ind{height:46px;margin-top:-23px}
 html body .topbar .brand{font-size:32px}
+}
+/* Intro screen in the site's look: deep green, cream, gold; Oswald caps + Lobster script. */
+html body .page-loader{background:var(--dc-red-deep);color:var(--dc-cream);font-family:var(--dc-text)}
+html body .page-loader:before{background-image:linear-gradient(90deg,rgba(31,64,48,.95) 0%,rgba(36,74,55,.8) 38%,rgba(36,74,55,.22) 100%),linear-gradient(0deg,rgba(24,40,31,.7),transparent 38%),url("samarkand-evening-4k.jpg");filter:saturate(.95) brightness(.95)}
+html body .page-loader:after{inset:14px;border:1px solid rgba(196,154,62,.42);border-radius:28px}
+html body .page-loader .loader-brand{font-family:var(--dc-caps);font-weight:700;font-size:29px;letter-spacing:.01em;color:var(--dc-cream);gap:12px}
+html body .page-loader .loader-brand i{color:var(--dc-yellow);font-style:normal}
+html body .page-loader .loader-brand-mark{width:40px;height:40px;border:0;border-radius:50%;background:var(--dc-yellow);color:var(--dc-red-deep);display:grid;place-items:center;box-shadow:0 0 0 4px rgba(196,154,62,.22)}
+html body .page-loader .loader-brand-mark svg{width:20px;height:20px}
+html body .page-loader .loader-nav,html body .page-loader .loader-language-panel{background:rgba(248,244,234,.1);border:1px solid rgba(248,244,234,.22);border-radius:999px;padding:4px;backdrop-filter:blur(10px)}
+html body .page-loader .loader-nav-btn,html body .page-loader .loader-language-panel .language-choice{font-family:var(--dc-mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(248,244,234,.82);background:transparent;border-radius:999px}
+html body .page-loader .loader-nav-btn{height:38px;padding:0 18px}
+html body .page-loader .loader-nav-btn.is-active,html body .page-loader .loader-language-panel .language-choice[aria-pressed="true"]{background:var(--dc-yellow);color:var(--dc-red-deep);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+html body .page-loader .loader-nav-btn:hover{color:var(--dc-cream);background:rgba(248,244,234,.12)}
+html body .page-loader .loader-kicker{font-family:var(--dc-mono);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dc-yellow)}
+html body .page-loader .loader-kicker i{background:var(--dc-yellow);box-shadow:0 0 0 4px rgba(196,154,62,.25)}
+html body .page-loader .loader-headline{font-family:var(--dc-caps);font-weight:700;text-transform:uppercase;font-size:clamp(46px,7vw,112px);line-height:.95;letter-spacing:.005em;color:var(--dc-cream)}
+html body .page-loader .loader-headline span:last-child{font-family:var(--dc-script);font-weight:400;text-transform:none;color:var(--dc-yellow);font-size:.82em;line-height:1.15;letter-spacing:0}
+html body .page-loader .loader-description{font-size:17px;color:rgba(248,244,234,.84)}
+html body .page-loader .loader-search-field{background:var(--dc-cream);border:2px solid var(--dc-yellow);border-radius:999px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+html body .page-loader .loader-search-field svg{stroke:var(--dc-red)}
+html body .page-loader .loader-search-input{color:var(--dc-ink);font-family:var(--dc-text)}
+html body .page-loader .loader-search-input::placeholder{color:rgba(29,42,35,.55)}
+html body .page-loader .loader-search-submit{background:var(--dc-red);border-radius:50%;color:var(--dc-cream)}
+html body .page-loader .loader-search-submit svg{stroke:var(--dc-cream)}
+html body .page-loader .loader-track{background:rgba(248,244,234,.2)}
+html body .page-loader .loader-track span{background:var(--dc-yellow)}
+html body .page-loader .loader-index,html body .page-loader .loader-progress-caption{font-family:var(--dc-mono);color:rgba(248,244,234,.78);letter-spacing:.12em;text-transform:uppercase}
+html body .page-loader .loader-index i{color:var(--dc-yellow);font-style:normal}
+html body .page-loader .loader-status-mark i{background:var(--dc-yellow)}
+html body .page-loader .loader-ring{border-color:rgba(196,154,62,.45)}
+html body .page-loader .loader-ring--inner{border-color:rgba(248,244,234,.2)}
+html body .page-loader .loader-focus{background:var(--dc-yellow);box-shadow:0 0 0 6px rgba(196,154,62,.25)}
+@media (max-width:640px){
+html body .page-loader .loader-nav{display:flex;width:100%;overflow:hidden}
+html body .page-loader .loader-nav-btn{flex:1 1 auto;height:34px;padding:0 6px;font-size:9.5px;letter-spacing:.04em;white-space:nowrap}
+html body .page-loader .loader-brand{font-size:24px}
+html body .page-loader .loader-brand-mark{width:34px;height:34px}
 }
 </style>
 <script id="viewfinder-js">
