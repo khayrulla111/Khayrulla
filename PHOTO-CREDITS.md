@@ -28,6 +28,17 @@ All location photos come from [Wikimedia Commons](https://commons.wikimedia.org/
 | Ак-Сарай | `photos/ak-saray.jpg` | xiquinhosilva | CC BY 4.0 | [Ak-Saray Palace - 55474688145.jpg](https://commons.wikimedia.org/wiki/File:Ak-Saray_Palace_-_55474688145.jpg) |
 | Дворец Худояр-хана | `photos/khudayar.jpg` | Petar Milošević | CC BY-SA 4.0 | [Palace of Khudáyár Khán, Kokand (Дворец Худояр-хана, Xudoyorxon oʻrdasi).jpg](https://commons.wikimedia.org/wiki/File:Palace_of_Khud%C3%A1y%C3%A1r_Kh%C3%A1n,_Kokand_(%D0%94%D0%B2%D0%BE%D1%80%D0%B5%D1%86_%D0%A5%D1%83%D0%B4%D0%BE%D1%8F%D1%80-%D1%85%D0%B0%D0%BD%D0%B0,_Xudoyorxon_o%CA%BBrdasi).jpg) |
 | Амирсой | `photos/amirsoy.jpg` | Iplossusvulpes19 | CC BY-SA 4.0 | [Вид с горнолыжного комплекса "Амирсой" 34.jpg](https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D1%81_%D0%B3%D0%BE%D1%80%D0%BD%D0%BE%D0%BB%D1%8B%D0%B6%D0%BD%D0%BE%D0%B3%D0%BE_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%B0_%22%D0%90%D0%BC%D0%B8%D1%80%D1%81%D0%BE%D0%B9%22_34.jpg) |
+| Чорсу | hotlinked from Commons | Adam Harangozó | CC BY-SA 4.0 | [Chorsu Bazaar in Tashkent.jpg](https://commons.wikimedia.org/wiki/File:Chorsu_Bazaar_in_Tashkent.jpg) |
+| Мечеть Минор | hotlinked from Commons | Yuriy Pavlovich | CC0 | [Minor Mosque Tashkent.jpg](https://commons.wikimedia.org/wiki/File:Minor_Mosque_Tashkent.jpg) |
+| Сиаб базар | hotlinked from Commons | Adam Harangozó | CC BY-SA 4.0 | [Siyob Bazaar in Samarkand 3.jpg](https://commons.wikimedia.org/wiki/File:Siyob_Bazaar_in_Samarkand_3.jpg) |
+| Айдаркуль | hotlinked from Commons | Carpodacus | CC BY-SA 4.0 | [Nuratau mountains and Aydar lake.jpg](https://commons.wikimedia.org/wiki/File:Nuratau_mountains_and_Aydar_lake.jpg) |
+| Сармышсай | hotlinked from Commons | Relisa Granovskaya | CC BY-SA 4.0 | [2023.03.20 Sarmishsay 071.jpg](https://commons.wikimedia.org/wiki/File:2023.03.20_Sarmishsay_071.jpg) |
+| Сентоб | hotlinked from Commons | Clemens Schmillen | CC BY-SA 4.0 | [Sentob valley.jpg](https://commons.wikimedia.org/wiki/File:Sentob_valley.jpg) |
+| Топрак-Кала | hotlinked from Commons | Bernard Gagnon | CC0 | [Toprak-Kala 05.jpg](https://commons.wikimedia.org/wiki/File:Toprak-Kala_05.jpg) |
+| Музей Савицкого | hotlinked from Commons | Ayzadarich | CC0 | [The Karakalpakstan State Museum of Art named after I.V. Savitsky.jpg](https://commons.wikimedia.org/wiki/File:The_Karakalpakstan_State_Museum_of_Art_named_after_I.V._Savitsky.jpg) |
+| Миздахкан | hotlinked from Commons | Erik Albers | CC BY-SA 4.0 | [Necropolis Mizdakhan 01.JPG](https://commons.wikimedia.org/wiki/File:Necropolis_Mizdakhan_01.JPG) |
+| Фабрика «Ёдгорлик» | hotlinked from Commons | upyernoz | CC BY 2.0 | [Yodgorlik Silk Factory, Margilan (497109).jpg](https://commons.wikimedia.org/wiki/File:Yodgorlik_Silk_Factory%2C_Margilan_%28497109%29.jpg) |
+| Фаяз-тепа | hotlinked from Commons | Arian Zwegers | CC BY 2.0 | [Termiz, Fayoz-Tepe (6240998331).jpg](https://commons.wikimedia.org/wiki/File:Termiz%2C_Fayoz-Tepe_%286240998331%29.jpg) |
 | Регистан | `photos/registan-1.jpg` | Kraftabbas | CC BY-SA 4.0 | [Самарканд. Площадь-Регистан.jpg](https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%BA%D0%B0%D0%BD%D0%B4._%D0%9F%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D1%8C-%D0%A0%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D0%B0%D0%BD.jpg) |
 | Регистан | `photos/registan-2.jpg` | Bernard Gagnon | CC0 | [Registan 01.jpg](https://commons.wikimedia.org/wiki/File:Registan_01.jpg) |
 | Регистан | `photos/registan-3.jpg` | Ziegler175 | CC BY-SA 4.0 | [Memorial complex "Registan" in Samarkand (0).jpg](https://commons.wikimedia.org/wiki/File:Memorial_complex_%22Registan%22_in_Samarkand_(0).jpg) |
@@ -83,3 +94,20 @@ All location photos come from [Wikimedia Commons](https://commons.wikimedia.org/
 | Дворец Худояр-хана | `photos/khudayar-2.jpg` | upyernoz from Haverford, USA | CC BY 2.0 | [Khudayar Khan Palace, Kokand (2004-09-19).jpg](https://commons.wikimedia.org/wiki/File:Khudayar_Khan_Palace,_Kokand_(2004-09-19).jpg) |
 | Амирсой | `photos/amirsoy-2.jpg` | Iplossusvulpes19 | CC BY-SA 4.0 | [Вид с горнолыжного комплекса "Амирсой" 25.jpg](https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D1%81_%D0%B3%D0%BE%D1%80%D0%BD%D0%BE%D0%BB%D1%8B%D0%B6%D0%BD%D0%BE%D0%B3%D0%BE_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%B0_%22%D0%90%D0%BC%D0%B8%D1%80%D1%81%D0%BE%D0%B9%22_25.jpg) |
 | Амирсой | `photos/amirsoy-3.jpg` | Iplossusvulpes19 | CC BY-SA 4.0 | [Вид с горнолыжного комплекса "Амирсой" 27.jpg](https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D1%81_%D0%B3%D0%BE%D1%80%D0%BD%D0%BE%D0%BB%D1%8B%D0%B6%D0%BD%D0%BE%D0%B3%D0%BE_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%B0_%22%D0%90%D0%BC%D0%B8%D1%80%D1%81%D0%BE%D0%B9%22_27.jpg) |
+| Чорсу | hotlinked from Commons | Adam Harangozó | CC BY-SA 4.0 | [Chorsu Bazaar in Tashkent 2.jpg](https://commons.wikimedia.org/wiki/File:Chorsu_Bazaar_in_Tashkent_2.jpg) |
+| Чорсу | hotlinked from Commons | Adam Harangozó | CC BY-SA 4.0 | [Chorsu Bazaar in Tashkent 3.jpg](https://commons.wikimedia.org/wiki/File:Chorsu_Bazaar_in_Tashkent_3.jpg) |
+| Мечеть Минор | hotlinked from Commons | Humoyun Mehridinov | CC BY-SA 4.0 | [Minor masjidi 16.jpg](https://commons.wikimedia.org/wiki/File:Minor_masjidi_16.jpg) |
+| Сиаб базар | hotlinked from Commons | Adam Harangozó | CC BY-SA 4.0 | [Siyob Bazaar in Samarkand 4.jpg](https://commons.wikimedia.org/wiki/File:Siyob_Bazaar_in_Samarkand_4.jpg) |
+| Сиаб базар | hotlinked from Commons | Adam Harangozó | CC BY-SA 4.0 | [Siyob Bazaar in Samarkand 5.jpg](https://commons.wikimedia.org/wiki/File:Siyob_Bazaar_in_Samarkand_5.jpg) |
+| Айдаркуль | hotlinked from Commons | David Holt | CC BY-SA 2.0 | [Aydar Lake.jpg](https://commons.wikimedia.org/wiki/File:Aydar_Lake.jpg) |
+| Айдаркуль | hotlinked from Commons | Jizzakhlik | CC0 | ["Aydar" lake, Arnasoy district, Jizzakh region.jpg](https://commons.wikimedia.org/wiki/File:%22Aydar%22_lake%2C_Arnasoy_district%2C_Jizzakh_region.jpg) |
+| Сармышсай | hotlinked from Commons | Relisa Granovskaya | CC BY-SA 4.0 | [2023.03.20 Sarmishsay 003.jpg](https://commons.wikimedia.org/wiki/File:2023.03.20_Sarmishsay_003.jpg) |
+| Сармышсай | hotlinked from Commons | Relisa Granovskaya | CC BY-SA 4.0 | [2023.03.20 Sarmishsay 110.jpg](https://commons.wikimedia.org/wiki/File:2023.03.20_Sarmishsay_110.jpg) |
+| Сентоб | hotlinked from Commons | Sigismund von Dobschütz | CC BY-SA 3.0 | [Hayat-08.JPG](https://commons.wikimedia.org/wiki/File:Hayat-08.JPG) |
+| Сентоб | hotlinked from Commons | Carpodacus | CC BY-SA 4.0 | [Sap-Say.jpg](https://commons.wikimedia.org/wiki/File:Sap-Say.jpg) |
+| Топрак-Кала | hotlinked from Commons | Bernard Gagnon | CC0 | [Toprak-Kala 01.jpg](https://commons.wikimedia.org/wiki/File:Toprak-Kala_01.jpg) |
+| Топрак-Кала | hotlinked from Commons | Bernard Gagnon | CC0 | [Toprak-Kala 07.jpg](https://commons.wikimedia.org/wiki/File:Toprak-Kala_07.jpg) |
+| Миздахкан | hotlinked from Commons | Erik Albers | CC BY-SA 4.0 | [Necropolis Mizdakhan 02.JPG](https://commons.wikimedia.org/wiki/File:Necropolis_Mizdakhan_02.JPG) |
+| Фабрика «Ёдгорлик» | hotlinked from Commons | upyernoz | CC BY 2.0 | [Yodgorlik Silk Factory, Margilan.jpg](https://commons.wikimedia.org/wiki/File:Yodgorlik_Silk_Factory%2C_Margilan.jpg) |
+| Фабрика «Ёдгорлик» | hotlinked from Commons | upyernoz | CC BY 2.0 | [Yodgorlik Silk Factory, Margilan (496248).jpg](https://commons.wikimedia.org/wiki/File:Yodgorlik_Silk_Factory%2C_Margilan_%28496248%29.jpg) |
+| Фаяз-тепа | hotlinked from Commons | Marat Nadjibaev | CC BY-SA 4.0 | [Fayoztepa-3.jpg](https://commons.wikimedia.org/wiki/File:Fayoztepa-3.jpg) |
