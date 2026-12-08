@@ -2748,7 +2748,30 @@ html body .page-loader .loader-description{display:none}
 html body .page-loader .loader-headline{font-size:clamp(52px,17vw,84px)}
 html body .page-loader .loader-description{font-size:15px;margin-top:14px}
 }
+/* Header: dark green capsule with a gold hairline and a hard gold shadow, poster-style. */
+html body header.topbar::before,html body header.topbar.dc-scrolled::before{background:radial-gradient(rgba(248,244,234,.075) 1px,transparent 1.4px) 0 0/16px 16px,linear-gradient(120deg,#2f5f47 0%,#244a37 55%,#1f4030 100%);border:1px solid rgba(196,154,62,.6);border-radius:999px;box-shadow:inset 0 0 0 5px rgba(36,74,55,0),inset 0 0 0 6px rgba(196,154,62,.28),6px 6px 0 var(--dc-yellow),0 18px 40px rgba(31,64,48,.28);backdrop-filter:none}
+html body header.topbar.dc-scrolled::before{box-shadow:inset 0 0 0 6px rgba(196,154,62,.22),4px 4px 0 var(--dc-yellow),0 12px 30px rgba(31,64,48,.3)}
+html body header.topbar .brand{color:var(--dc-cream)}
+html body header.topbar .brand em{display:inline-block;font-family:var(--dc-script);font-style:normal;font-weight:400;text-transform:none;color:var(--dc-yellow);font-size:1.08em;rotate:-8deg;margin-left:.08em;translate:0 -.04em}
+html body header.topbar .brand-mark{position:relative;background:var(--dc-yellow);color:var(--dc-red-deep);border:0;box-shadow:none}
+html body header.topbar .brand-mark::after{content:"";position:absolute;inset:-6px;border:1px dashed rgba(196,154,62,.85);border-radius:50%;animation:fx-spin 14s linear infinite;pointer-events:none}
+html body header.topbar .topnav{background:rgba(248,244,234,.07);border:1px solid rgba(248,244,234,.16);box-shadow:none}
+html body header.topbar .topnav .nav-btn{color:rgba(248,244,234,.78);background:transparent}
+html body header.topbar .topnav .nav-btn:hover{color:var(--dc-cream)}
+html body header.topbar .topnav .nav-btn.active{color:var(--dc-red-deep)}
+html body header.topbar .topnav .dc-nav-ind{background:var(--dc-yellow);box-shadow:0 6px 18px rgba(196,154,62,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+html body header.topbar .language-panel{background:rgba(248,244,234,.07);border:1px solid rgba(248,244,234,.16);box-shadow:none}
+html body header.topbar .language-choice{color:rgba(248,244,234,.72);background:transparent}
+html body header.topbar .language-choice[aria-pressed="true"]{background:var(--dc-cream);color:var(--dc-red-deep);box-shadow:none}
+html body header.topbar .icon-btn,html body header.topbar .account-button{background:transparent;border:1px solid rgba(248,244,234,.3);color:var(--dc-cream);box-shadow:none}
+html body header.topbar .icon-btn svg{stroke:currentColor}
+html body header.topbar .icon-btn:hover,html body header.topbar .account-button:hover{background:var(--dc-yellow);border-color:var(--dc-yellow);color:var(--dc-red-deep)}
+@media (max-width:760px){
+html body header.topbar::before,html body header.topbar.dc-scrolled::before{box-shadow:inset 0 0 0 5px rgba(36,74,55,0),inset 0 0 0 6px rgba(196,154,62,.24),4px 4px 0 var(--dc-yellow),0 12px 28px rgba(31,64,48,.25)}
+html body header.topbar .brand-mark::after{inset:-4px}
+}
 @media (prefers-reduced-motion:reduce){
+html body header.topbar .brand-mark::after{animation:none}
 html body .page-loader .fx-arch,html body .page-loader .fx-arch-photo,html body .page-loader .fx-badge svg,html body .page-loader .fx-marquee-track{animation:none}
 }
 </style>
