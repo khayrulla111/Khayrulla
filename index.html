@@ -114,6 +114,8 @@ html body header.topbar{padding-left:var(--pg);padding-right:var(--pg)}
 html body header.topbar::before,html body header.topbar.dc-scrolled::before{left:calc(var(--pg) - 30px);right:calc(var(--pg) - 30px)}
 }
 html body footer.footer{container-type:inline-size}
+html body footer.footer,html body .app > footer.footer{max-width:none;width:auto;margin-left:0;margin-right:0}
+@media (min-width:1181px){html body footer.footer{padding-left:var(--pg);padding-right:var(--pg)}html body .app footer.footer:after{font-size:21cqw}html body .app footer.footer .dc-sticker.round{bottom:calc(21cqw * .8)}}
 html body footer.footer .dc-sticker.round{left:auto;top:auto;right:calc(4cqw + 150px);bottom:calc(min(21cqw,280px) * .8);z-index:2}
 @media (max-width:760px){html body footer.footer .dc-sticker.round{display:none}html body footer.footer{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}}
 html body footer.footer:after{margin:14px 0 -.115em;padding:0;font-size:min(19vw,260px);font-size:min(21cqw,280px);line-height:1;transform:none;rotate:none;white-space:nowrap;text-align:center}
