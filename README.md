@@ -1,6 +1,6 @@
 # FILM.UZ
 
-A catalog of filming locations in Uzbekistan: 24 places with photos, an interactive map, golden-hour times for each point, a camera "viewfinder" mode, shooting projects and an AI location guide. The interface is in Russian, English and Uzbek.
+A catalog of filming locations in Uzbekistan: 35 places with photos, an interactive map, golden-hour times for each point, a camera "viewfinder" mode, shooting projects and an AI location guide. The interface is in Russian, English and Uzbek.
 
 ## What's inside
 
